@@ -1,0 +1,10 @@
+name: BookCategories
+form: $/ha5il/indigoink/models/bookcategory/fields.yaml
+modelClass: Ha5il\IndigoInk\Models\BookCategory
+defaultRedirect: ha5il/indigoink/bookcategories
+create:
+    redirect: 'ha5il/indigoink/bookcategories/update/:id'
+    redirectClose: ha5il/indigoink/bookcategories
+update:
+    redirect: ha5il/indigoink/bookcategories
+    redirectClose: ha5il/indigoink/bookcategories

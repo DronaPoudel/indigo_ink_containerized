@@ -1,0 +1,91 @@
+title = "Events - Indigo Ink"
+url = "/events"
+layout = "default"
+is_hidden = 0
+==
+<?php
+use Ha5il\IndigoInk\Models\Event;
+use Carbon\Carbon;
+
+function onStart() {
+  $this['events'] = Event::orderByDesc('event_date')
+    ->paginate(3);
+
+  $this['events']->transform(function($event) {
+    $event->event_date = Carbon::parse($event->event_date)->format('M d, Y');
+    $event->start_time = Carbon::parse($event->start_time)->format('h:mA');
+    $event->end_time = Carbon::parse($event->end_time)->format('h:mA');
+    return $event;
+  });
+}
+?>
+==
+<div class="hero-wrap hero-wrap-2" style="background-image: url('images/bg_2.jpg'); background-attachment:fixed;">
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
+          <div class="col-md-8 ftco-animate text-center">
+            <p class="breadcrumbs"><span class="mr-2"><a href="{{'home'|page}}">Home</a></span> <span>Events</span></p>
+            <h1 class="mb-3 bread">हाम्रा आगामी कार्यक्रमहरु </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="ftco-section">
+    	<div class="container">
+    		<div class="row">
+          {% for key, event in events %}
+
+          <div class="col-md-4 d-flex ftco-animate">
+          	<div class="blog-entry {{ key==1?'align-self-stretch':'d-md-flex align-self-stretch flex-column-reverse'}}">
+              <a href="{{'event'|page({id:event.id})}}" class="block-20 {{key==1?:'align-self-end'}}" style="background-image:url('{{event.cover_image.path}}')">
+              </a>
+              <div class="text p-4 d-block">
+              	<div class="meta mb-3">
+                  <div><a href="{{'event'|page({id:event.id})}}">{{event.event_date}}</a></div>
+                  <!-- <div><a href="#!">Admin</a></div> -->
+                  <!-- <div><a href="#!" class="meta-chat"><span class="icon-chat"></span> 3</a></div> -->
+                </div>
+                <h3 class="heading mb-4"><a href="{{'event'|page({id:event.id})}}">{{event.title}}</a></h3>
+                <p class="time-loc"><span class="mr-2"><i class="icon-clock-o"></i> {{event.start_time}} - {{event.end_time}}</span> <span><i class="icon-map-o"></i> {{event.location}}</span></p>
+                <p>...</p>
+                <p><a href="{{'event'|page({id:event.id})}}">Know more <i class="ion-ios-arrow-forward"></i></a></p>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+    		<div class="row mt-5">
+          <div class="col text-center">
+            <div class="block-27">
+              <!-- Remove class pagination from below to align it to center with above text-center -->
+              {{ events.render|raw }}
+            </div>
+          </div>
+        </div>
+    	</div>
+    </section>
+		
+		<!-- <section class="ftco-section-parallax">
+      <div class="parallax-img d-flex align-items-center">
+        <div class="container">
+          <div class="row d-flex justify-content-center">
+            <div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+              <h2>Aagami events ko subscribe garnuhos</h2>
+              <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in</p>
+              <div class="row d-flex justify-content-center mt-5">
+                <div class="col-md-8">
+                  <form action="#" class="subscribe-form">
+                    <div class="form-group d-flex">
+                      <input type="text" class="form-control" placeholder="Enter email address">
+                      <input type="submit" value="Subscribe" class="submit px-3">
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->

@@ -1,0 +1,10 @@
+name: Contacts
+form: $/ha5il/indigoink/models/contact/fields.yaml
+modelClass: Ha5il\IndigoInk\Models\Contact
+defaultRedirect: ha5il/indigoink/contacts
+create:
+    redirect: 'ha5il/indigoink/contacts/update/:id'
+    redirectClose: ha5il/indigoink/contacts
+update:
+    redirect: ha5il/indigoink/contacts
+    redirectClose: ha5il/indigoink/contacts

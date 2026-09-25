@@ -1,0 +1,13 @@
+columns:
+    title:
+        label: Title
+        type: text
+    event_date:
+        label: Date
+        type: text
+    location:
+        label: Location
+        type: text
+    updated_at:
+        label: 'Last updated'
+        type: datetime

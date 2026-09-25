@@ -1,0 +1,21 @@
+.DS_Store
+*.log
+
+# cms folders
+bootstrap/*
+config/*
+modules/*
+storage/*
+vendor/*
+.htaccess
+artisan
+index.php
+server.php
+
+# plugins for local env
+plugins/october/*
+plugins/rainlab/*
+
+# themes for local env
+themes/demo/*
+plugins/rahman/*

@@ -1,0 +1,20 @@
+columns:
+    book_name:
+        label: 'Book Name'
+        type: text
+    author_id:
+        label: Author
+        type: text
+        select: name
+        relation: author
+    date_published:
+        label: 'Date Published'
+        type: date
+    updated_at:
+        label: 'Last Updated'
+        type: datetime
+    category_id:
+        label: Category
+        type: text
+        select: name
+        relation: category

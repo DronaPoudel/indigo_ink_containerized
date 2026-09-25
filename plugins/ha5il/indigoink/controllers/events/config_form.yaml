@@ -1,0 +1,10 @@
+name: Events
+form: $/ha5il/indigoink/models/event/fields.yaml
+modelClass: Ha5il\IndigoInk\Models\Event
+defaultRedirect: ha5il/indigoink/events
+create:
+    redirect: 'ha5il/indigoink/events/update/:id'
+    redirectClose: ha5il/indigoink/events
+update:
+    redirect: ha5il/indigoink/events
+    redirectClose: ha5il/indigoink/events

@@ -1,0 +1,205 @@
+description = "Default frontend layout"
+==
+<?php
+use Ha5il\IndigoInk\Models\Book;
+use Ha5il\IndigoInk\Models\Event;
+use Carbon\Carbon;
+
+function onStart() {
+  $book = Book::orderByDesc('date_published')
+    ->first();
+  $book->date_published = Carbon::parse($book->date_published)->format('M d, Y');
+  $this['book'] = $book;
+
+  $event = Event::orderByDesc('event_date')
+  ->first();
+  $event->event_date = Carbon::parse($event->event_date)->format('M d, Y');
+  $this['event'] = $event;
+}
+?>
+==
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- <title>Genius - Free Bootstrap 4 Template by Colorlib</title> -->
+  <title>Indigo- Passion for Print</title>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
+
+  <link href="{{ [
+    'assets/css/open-iconic-bootstrap.min.css',
+    'assets/css/animate.css',
+  
+    'assets/css/owl.carousel.min.css',
+    'assets/css/owl.theme.default.min.css',
+    'assets/css/magnific-popup.css',
+  
+    'assets/css/aos.css',
+  
+    'assets/css/ionicons.min.css',
+  
+    'assets/css/bootstrap-datepicker.css',
+    'assets/css/jquery.timepicker.css',
+  
+    'assets/css/flaticon.css',
+    'assets/css/icomoon.css',
+    'assets/css/style.css'
+    ]|theme }}" rel="stylesheet">
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="{{'home'|page}}"><i class="flaticon-university"> </i>
+      <!-- </i>INDIGO INK <br><small>FOR
+          Printing</small> -->
+          <img src="https://ibb.co/LCg95VV" alt="">
+        </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+        aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="oi oi-menu"></span> Menu
+      </button>
+
+      <div class="collapse navbar-collapse" id="ftco-nav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item {% if this.page.id == 'home' %} active {% endif %}"><a href="{{'home'|page}}" class="nav-link">Home</a></li>
+          <li class="nav-item {% if this.page.id == 'about' %} active {% endif %}"><a href="{{'about'|page}}" class="nav-link">About Us</a></li>
+          <li class="nav-item {% if this.page.id == 'books' %} active {% endif %}"><a href="{{'books'|page}}" class="nav-link">Books</a></li>
+          <li class="nav-item {% if this.page.id == 'events' %} active {% endif %}"><a href="{{'events'|page}}" class="nav-link">Events</a></li>
+          <li class="nav-item {% if this.page.id == 'contact' %} active {% endif %}"><a href="{{'contact'|page}}" class="nav-link">Contact</a></li>
+          <li class="nav-item cta"><a href="mailto:indigoinknepal.com.np?subject=Hello%20Indigo%20of%20Ink%20mail" class="nav-link"><span>email Us!</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- END nav -->
+
+  {% page %}
+
+  <footer class="ftco-footer ftco-bg-dark ftco-section img"
+    style="background-image: url({{asset('images/bg_2.jpg'|theme)}}); background-attachment:fixed; padding-bottom: 0">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-md-3">
+          <div class="ftco-footer-widget mb-4">
+            <h2><a class="navbar-brand" href="{{'home'|page}}">
+
+            <!-- </i>INDIGO INK <br><small>FOR
+                  Printing</small> -->
+              <img src="https://ibb.co/c39wJ75" alt="">  
+              </a></h2>
+            <p>Indigo Ink is a book Publisher and Distributer based on Kathmandu. It has been providing it's services
+              since decade.</p>
+            <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+              <li class="ftco-animate"><a href="https://www.facebook.com/इन्डिगो-इन्क-Indigo-Ink-305263060012442/"><span class="icon-facebook"></span></a></li>
+              <li class="ftco-animate"><a href="https://twitter.com/ink_indigo"><span class="icon-twitter"></span></a></li>
+              <!-- <li class="ftco-animate"><a href="#!"><span class="icon-instagram"></span></a></li> -->
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ftco-footer-widget mb-4" >
+            <h2 class="ftco-heading-2 text-center">Our Recent</h2>
+            <div class="block-21 mb-4 d-flex">
+              <a class="blog-img mr-4" style="background-image: url('{{event.cover_image.path}}');"></a>
+              <div class="text">
+                <h3 class="heading"><a href="{{'event'|page({id:event.id})}}">{{event.title}}</a></h3>
+                <div class="meta">
+                  <div><a href="{{'event'|page({id:event.id})}}"><span class="icon-calendar"></span> {{event.event_date}}</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="block-21 mb-4 d-flex">
+              <a class="blog-img mr-4" style="background-image: url('{{book.cover_image.path}}');"></a>
+              <div class="text">
+                <h3 class="heading"><a href="{{'book-details'|page({id:book.id})}}">{{book.book_name}}</a></h3>
+                <div class="meta">
+                  <div><a href="{{'book-details'|page({id:book.id})}}"><span class="icon-calendar"></span> {{book.date_published}}</a></div>
+                  <!-- <div><a href="#!"><span class="icon-person"></span> Bishnu K.</a></div> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="ftco-footer-widget mb-4 ml-md-4">
+            <h2 class="ftco-heading-2">Site Links</h2>
+            <ul class="list-unstyled">
+              <li><a href="{{'home'|page}}" class="py-2 d-block">Home</a></li>
+              <li><a href="{{'about'|page}}" class="py-2 d-block">About Us</a></li>
+              <li><a href="{{'books'|page}}" class="py-2 d-block">Books</a></li>
+              <li><a href="{{'event'|page}}" class="py-2 d-block">Events</a></li>
+              <li><a href="{{'contact'|page}}" class="py-2 d-block">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="ftco-footer-widget mb-4">
+            <h2 class="ftco-heading-2">Where are we located?</h2>
+            <div class="block-23 mb-3">
+              <ul>
+                <li><span class="icon icon-map-marker"></span><span class="text"><span class="text">Adwaitmarg,
+                      Kathmandu, Bag Bazar Nepal</span></span></li>
+                <li><a href="tel:+9779851078518" class="mb-0"><span class="icon icon-phone"></span>
+                    <span>
+                      <h6 class="text">+977 01 4216056</h6>
+                      <br>
+                      <h6 class="text">+977 9851078518</h6>
+                    </span></li>
+
+                <li><a href="#!"><span class="icon icon-envelope"></span><span
+                      class="text">indigoinknepal@gmail.com</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 text-center">
+
+          <p>
+            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            Copyright &copy;
+            <script>document.write(new Date().getFullYear());</script> All rights reserved | </a>
+            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- loader -->
+  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+      <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+      <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+        stroke="#F96D00" /></svg></div>
+
+    <script src="{{'assets/js/jquery.min.js'|theme }}"></script>
+    <script src="{{'assets/js/jquery-migrate-3.0.1.min.js'|theme }}"></script>
+    <script src="{{'assets/js/popper.min.js'|theme }}"></script>
+    <script src="{{'assets/js/bootstrap.min.js'|theme }}"></script>
+    <script src="{{'assets/js/jquery.easing.1.3.js'|theme }}"></script>
+    <script src="{{'assets/js/jquery.waypoints.min.js'|theme }}"></script>
+    <script src="{{'assets/js/jquery.stellar.min.js'|theme }}"></script>
+    <script src="{{'assets/js/owl.carousel.min.js'|theme }}"></script>
+    <script src="{{'assets/js/jquery.magnific-popup.min.js'|theme }}"></script>
+    <script src="{{'assets/js/aos.js'|theme }}"></script>
+    <script src="{{'assets/js/jquery.animateNumber.min.js'|theme }}"></script>
+    <script src="{{'assets/js/bootstrap-datepicker.js'|theme }}"></script>
+    <script src="{{'assets/js/jquery.timepicker.min.js'|theme }}"></script>
+    <script src="{{'assets/js/scrollax.min.js'|theme }}"></script>
+    <script src="{{'assets/js/main.js'|theme }}"></script>
+    {% scripts %}
+    {% framework extras %}
+</body>
+
+</html>

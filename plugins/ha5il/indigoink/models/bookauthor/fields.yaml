@@ -1,0 +1,11 @@
+fields:
+    name:
+        label: 'Author Name'
+        span: auto
+        required: 1
+        type: text
+    about_author:
+        label: 'About Author'
+        span: full
+        size: large
+        type: textarea

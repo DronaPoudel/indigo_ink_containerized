@@ -1,0 +1,103 @@
+title = "Books by Indigo Ink"
+url = "/books"
+layout = "default"
+is_hidden = 0
+==
+<?php
+use Ha5il\IndigoInk\Models\Book;
+use Carbon\Carbon;
+
+function onStart() {
+  $search = Input::has('search')?Input::get('search'):null;
+  $this['search'] = $search;
+
+  $this['books'] = Book::orderByDesc('date_published')
+    ->where(function($query) use ($search) {
+      if($search) {
+        $query->where('book_name', 'like', '%'.$search.'%');
+      }
+    })
+    ->paginate(6);
+
+  $this['books']->transform(function($book) {
+    $book->date_published = Carbon::parse($book->date_published)->format('M d, Y');
+    $book->trimmedDetail = substr($book->details[0]['content'], 0, 50);
+    return $book;
+  });
+}
+?>
+==
+    <div class="hero-wrap hero-wrap-2" style="background-image: url({{'DONT_TOUCH/Our-books-section-bg.jpg'|media}}); background-attachment:fixed;">
+    <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
+          <div class="col-md-8 ftco-animate text-center">
+            <p class="breadcrumbs"><span class="mr-2"><a href="{{'home'|page}}">Home</a></span> <span>Our Books</span></p>
+            <h1 class="mb-3 bread">INDIGO BOOKS </h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="ftco-section">
+    	<div class="container">
+    		<div class="row d-flex">
+          {% if books.count == 0 %}
+          <p>No books found!</p>
+          {% else %}
+          {% for book in books %}
+          <div class="col-md-4 d-flex ftco-animate">
+          	<div class="blog-entry align-self-stretch">
+              <a href="{{'book-details'|page({id:book.id})}}" class="block-20" style="background-image: url('{{book.cover_image.path}}');">
+              </a>
+              <div class="text p-4 d-block">
+              	<div class="meta mb-3">
+                  <div><a href="{{'book-details'|page({id:book.id})}}">{{book.date_published}}</a></div>
+                  <!-- <div><a href="#!" class="icon-tag"></a> 
+                       <a href="#!">वाल</a></div> -->
+                </div>
+                <h3 class="heading mt-3"><a href="{{'book-details'|page({id:book.id})}}">{{book.book_name}}</a></h3>
+                <p>{{book.trimmedDetail}}</p>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          {% endif %}
+        </div>
+    		<div class="row mt-5">
+          <div class="col text-center">
+            <div class="block-27">
+              <!-- Remove class pagination from below to align it to center with above text-center -->
+              {% if search %}
+              {{ books.appends({search: search}).render|raw }}
+              {% else %}
+              {{ books.render|raw }}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+    	</div>
+    </section>
+		
+		<!-- <section class="ftco-section-parallax">
+      <div class="parallax-img d-flex align-items-center">
+        <div class="container">
+          <div class="row d-flex justify-content-center">
+            <div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+              <h2>नया पुस्तक प्रकाशन भए पछि मलाई खबर गर्नुहोस।</h2>
+              <p>Be the first to know when our new book gets published</p>
+              <div class="row d-flex justify-content-center mt-5">
+                <div class="col-md-8">
+                  <form action="#" class="subscribe-form">
+                    <div class="form-group d-flex">
+                      <input type="text" class="form-control" placeholder="Enter email address">
+                      <input type="submit" value="Subscribe" class="submit px-3">
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->

@@ -1,0 +1,45 @@
+fields:
+    title:
+        label: 'Event Title'
+        span: auto
+        required: 1
+        type: text
+    event_date:
+        label: 'Event Date'
+        mode: date
+        span: auto
+        required: 1
+        type: datepicker
+    start_time:
+        label: 'Start time'
+        mode: time
+        span: auto
+        required: 0
+        type: datepicker
+    end_time:
+        label: 'End time'
+        mode: time
+        span: auto
+        required: 0
+        type: datepicker
+    location:
+        label: 'Event location'
+        span: auto
+        required: 1
+        type: text
+    description:
+        label: Description
+        size: huge
+        span: full
+        required: 1
+        type: textarea
+    cover_image:
+        label: 'Cover Image'
+        mode: image
+        useCaption: 0
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        required: 1
+        type: fileupload

@@ -1,0 +1,10 @@
+name: BookAuthors
+form: $/ha5il/indigoink/models/bookauthor/fields.yaml
+modelClass: Ha5il\IndigoInk\Models\BookAuthor
+defaultRedirect: ha5il/indigoink/bookauthors
+create:
+    redirect: 'ha5il/indigoink/bookauthors/update/:id'
+    redirectClose: ha5il/indigoink/bookauthors
+update:
+    redirect: ha5il/indigoink/bookauthors
+    redirectClose: ha5il/indigoink/bookauthors

@@ -1,0 +1,72 @@
+plugin:
+    name: 'ha5il.indigoink::lang.plugin.name'
+    description: 'ha5il.indigoink::lang.plugin.description'
+    author: ha5il
+    icon: oc-icon-print
+    homepage: ''
+permissions:
+    ha5il.indigo-ink.manage_contacts:
+        tab: 'Indigo Ink'
+        label: 'Manage Contacts'
+    ha5il.indigo-ink.manage_events:
+        tab: 'Indigo Ink'
+        label: 'Manage Events'
+    ha5il.indigo-ink.manage_book_authors:
+        tab: 'Indigo Ink'
+        label: 'Manage Book Authors'
+    ha5il.indigo-ink.manage_books:
+        tab: 'Indigo Ink'
+        label: 'Manage Books'
+    ha5il.indigo-ink.manage_book_categories:
+        tab: 'Indigo Ink'
+        label: 'Manage Book Categories'
+    ha5il.indigo-ink.access_development:
+        tab: 'Indigo Ink'
+        label: 'Access Development'
+    ha5il.indigo-ink.access_counts_widget:
+        tab: 'Indigo Ink'
+        label: 'Access Couts Widget'
+navigation:
+    indigo-ink-books:
+        label: Books
+        url: ha5il/indigoink/books
+        icon: icon-book
+        permissions:
+            - ha5il.indigo-ink.manage_books
+        sideMenu:
+            indigo-ink-books:
+                label: Books
+                url: ha5il/indigoink/books
+                icon: icon-book
+                permissions:
+                    - ha5il.indigo-ink.manage_books
+            indigo-ink-book-authors:
+                label: 'Book Authors'
+                url: ha5il/indigoink/bookauthors
+                icon: icon-user-secret
+                permissions:
+                    - ha5il.indigo-ink.manage_book_authors
+            indigo-ink-book-categories:
+                label: 'Book Categories'
+                url: ha5il/indigoink/bookcategories
+                icon: icon-sitemap
+                permissions:
+                    - ha5il.indigo-ink.manage_book_categories
+    indigo-ink-contacts:
+        label: Contacts
+        url: ha5il/indigoink/contacts
+        icon: icon-envelope
+        permissions:
+            - ha5il.indigo-ink.manage_contacts
+    indigo-ink-events:
+        label: Events
+        url: ha5il/indigoink/events
+        icon: icon-connectdevelop
+        permissions:
+            - ha5il.indigo-ink.manage_events
+    indigo-ink-development:
+        label: Development
+        url: ha5il/indigoink/development
+        icon: icon-user-secret
+        permissions:
+            - ha5il.indigo-ink.access_development

@@ -1,0 +1,113 @@
+title = "Contact - Indigo Ink"
+url = "/contact"
+layout = "default"
+is_hidden = 0
+==
+<?php
+use Ha5il\IndigoInk\Models\Contact;
+
+function onSubmitContact() {
+  Contact::create([
+    'name' => Input::get('name'),
+    'email' => Input::get('email'),
+    'subject' => Input::get('subject'),
+    'content' => Input::get('content')
+  ]);
+  
+  Flash::success('Enquiry submitted Successfully');
+  return redirect()->back();
+}
+?>
+==
+<div class="hero-wrap hero-wrap-2" style="background-image: url({{'DONT_TOUCH/mainbg_2.jpg'|media}}); background-attachment:fixed;">
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
+          <div class="col-md-8 ftco-animate text-center">
+            <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home</a></span> <span>Contact</span></p>
+            <h1 class="mb-3 bread">Contact Us</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="ftco-section contact-section ftco-degree-bg">
+      <div class="container">
+        <div class="row d-flex mb-5 contact-info">
+          <div class="col-md-12 mb-4">
+            <h2 class="h4">Contact Information</h2>
+          </div>
+          <div class="w-100"></div>
+          <div class="col-md-3">
+            <p><span>Address:</span> Bag Bazar, Adwait Marg, Kathmandu</p>
+          </div>
+          <div class="col-md-3">
+            <p><span>Phone:</span> <a href="tel://1234567920">+977 98511078518</a></p>
+          </div>
+          <div class="col-md-3">
+            <p><span>Email:</span> <a href="mailto:info@yoursite.com">indigoinknepal@gmail.com</a></p>
+          </div>
+          <div class="col-md-3">
+            <p><span>Website</span> <a href="www.indigoink.com.np">indigoink.com.np</a></p>
+          </div>
+        </div>
+        <div class="row block-9">
+          <div class="col-md-6 pr-md-5">
+            <h4 class="mb-4">केहि प्रश्न वा हामी लाइ सल्लाह सुझाब छन ?</h4>
+            {% flash %}
+            <div class="alert alert-{{ type }}">
+              {{ message }}
+            </div>
+            {% endflash %}
+            <form data-request="onSubmitContact" data-request-flash>
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="तपाइँको नाम" name="name" required>
+              </div>
+              <div class="form-group">
+                <input type="email" class="form-control" placeholder="तपाइँको इमेल" name="email">
+              </div>
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="विषय" name="subject">
+              </div>
+              <div class="form-group">
+                <textarea cols="30" rows="7" class="form-control" placeholder="तपाइँको जिज्ञास" name="content" required></textarea>
+              </div>
+              <div class="form-group">
+                <input type="submit" value="पठाउनुहोस" class="btn btn-primary py-3 px-5">
+              </div>
+            </form>
+          
+          </div>
+
+          <div class="col-md-6" id="map"></div>
+        </div>
+      </div>
+    </section>
+		
+		<!-- <section class="ftco-section-parallax">
+		      <div class="parallax-img d-flex align-items-center">
+		        <div class="container">
+		          <div class="row d-flex justify-content-center">
+		            <div class="col-md-7 text-center heading-section heading-section-white ftco-animate">
+		              <h2>Subcribe to our Newsletter</h2>
+		              <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in</p>
+		              <div class="row d-flex justify-content-center mt-5">
+		                <div class="col-md-8">
+		                  <form action="#" class="subscribe-form">
+		                    <div class="form-group d-flex">
+		                      <input type="text" class="form-control" placeholder="Enter email address">
+		                      <input type="submit" value="Subscribe" class="submit px-3">
+		                    </div>
+		                  </form>
+		                </div>
+		              </div>
+		            </div>
+		          </div>
+		        </div>
+		      </div>
+		    </section> -->
+    
+    {% put scripts %}
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="{{'assets/js/google-map.js'|theme }}"></script>
+    {% endput %}

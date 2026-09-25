@@ -1,0 +1,15 @@
+list: $/ha5il/indigoink/models/contact/columns.yaml
+modelClass: Ha5il\IndigoInk\Models\Contact
+title: Contacts
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'ha5il/indigoink/contacts/preview/:id'
+defaultSort: 
+    column: created_at 
+    direction: desc

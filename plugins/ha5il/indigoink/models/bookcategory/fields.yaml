@@ -1,0 +1,7 @@
+fields:
+    name:
+        label: 'Category Name'
+        span: auto
+        readOnly: 0
+        required: 1
+        type: text

@@ -1,0 +1,36 @@
+title = "Event"
+url = "/event/:id"
+layout = "default"
+is_hidden = 0
+==
+<?php
+use Ha5il\IndigoInk\Models\Event;
+use Carbon\Carbon;
+
+function onStart() {
+  $event = Event::findOrfail($this->param('id'));
+  $event->event_date = Carbon::parse($event->event_date)->format('M d, Y');
+  $event->start_time = Carbon::parse($event->start_time)->format('h:mA');
+  $event->end_time = Carbon::parse($event->end_time)->format('h:mA');
+  $this['event'] = $event;
+}
+?>
+==
+<section class="ftco-section">
+  <div class="container">
+    <div class="row d-flex">
+      <div class="col-md-6 d-flex ftco-animate">
+        <div class="img img-about align-self-stretch" style="background-image: url('{{event.cover_image.path}}'); width: 100%;"></div>
+      </div>
+      <div class="col-md-6 pl-md-5 py-5 ftco-animate">
+        <h2 class="mb-4">{{event.title}}</h2>
+        <div class="meta mb-3">
+          <div><a href="#!">{{event.event_date}}</a></div>
+        </div>
+        <h3 class="heading mb-4"><a href="#!"></a></h3>
+        <p class="time-loc"><span class="mr-2"><i class="icon-clock-o"></i> {{event.start_time}} - {{event.end_time}}</span> <span><i class="icon-map-o"></i> {{event.location}}</span></p>  
+        {{event.description}}
+      </div>
+    </div>
+  </div>
+</section>

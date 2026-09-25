@@ -1,0 +1,16 @@
+columns:
+    name:
+        label: Name
+        type: text
+    email:
+        label: Email
+        type: text
+    subject:
+        label: Subject
+        type: text
+    content:
+        label: Content
+        type: text
+    created_at:
+        label: 'Contacted On'
+        type: datetime

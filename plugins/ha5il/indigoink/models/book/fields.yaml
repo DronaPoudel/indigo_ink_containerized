@@ -1,0 +1,52 @@
+fields:
+    book_name:
+        label: 'Book Name'
+        span: auto
+        required: 1
+        type: text
+    author_id:
+        label: 'Book Author'
+        emptyOption: 'Choose author...'
+        showSearch: true
+        span: auto
+        required: 0
+        type: dropdown
+    date_published:
+        label: 'Date published'
+        mode: date
+        span: auto
+        required: 1
+        type: datepicker
+    category_id:
+        label: Category
+        emptyOption: 'Choose category...'
+        showSearch: true
+        span: auto
+        type: dropdown
+    cover_image:
+        label: 'Cover Image'
+        mode: image
+        useCaption: 0
+        thumbOptions:
+            mode: crop
+            extension: auto
+        span: auto
+        required: 1
+        type: fileupload
+    details:
+        label: Details
+        prompt: 'Add new section'
+        span: full
+        type: repeater
+        form:
+            fields:
+                heading:
+                    label: Heading
+                    span: full
+                    type: text
+                content:
+                    label: Content
+                    span: full
+                    size: large
+                    required: 1
+                    type: textarea
