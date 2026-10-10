@@ -6,14 +6,17 @@ use Ha5il\IndigoInk\Models\Event;
 use Carbon\Carbon;
 
 function onStart() {
-  $book = Book::orderByDesc('date_published')
-    ->first();
-  $book->date_published = Carbon::parse($book->date_published)->format('M d, Y');
-  $this['book'] = $book;
+    $book = Book::orderByDesc('date_published')
+      ->first();
+  if ($book) {
+    $book->date_published = Carbon::parse($book->date_published)->format('M d, Y');
+}
 
   $event = Event::orderByDesc('event_date')
   ->first();
-  $event->event_date = Carbon::parse($event->event_date)->format('M d, Y');
+  if ($event) {
+    $event->event_date = Carbon::parse($event->event_date)->format('M d, Y');
+}
   $this['event'] = $event;
 }
 ?>
